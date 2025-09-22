@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<!-- Hero Section -->
+<div class="jumbotron text-center text-white shadow-lg" style="background: linear-gradient(135deg, #4e54c8, #8f94fb); border-radius: 12px; padding: 3rem;">
+    <h1 class="display-4 fw-bold">👋 Hi, Buddy!</h1>
+    <h2 class="mb-3">Welcome to the <span style="color: #ffd369;">Quiz App</span></h2>
+    <p class="lead">🚀 Test your knowledge by choosing a quiz category.</p>
+</div>
+
+<!-- Categories Section -->
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        {% for category in categories %}
+            <div class="col-md-4 mb-4">
+                <div class="card border-0 shadow-lg h-100" style="transition: transform 0.3s; border-radius: 15px;">
+                    <div class="card-body text-center">
+                        {% if category.image %}
+                            <img src="{{ category.image.url }}" alt="{{ category.name }}" 
+                                 class="img-fluid mb-3 rounded-circle shadow-sm" 
+                                 style="width:150px; height:150px; object-fit: cover;">
+                        {% endif %}
+                        <h5 class="card-title fw-bold">{{ category.name }}</h5>
+                        <a href="{% url 'category_quizzes' category.id %}" 
+                           class="btn btn-gradient px-4 py-2 mt-3">View Quizzes</a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-12 text-center">
+                <p class="text-muted">😔 No categories available.</p>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Custom Button & Card Hover Effect -->
+<style>
+    .btn-gradient {
+        background: linear-gradient(45deg, #ff6b6b, #f06595);
+        color: white;
+        border: none;
+        border-radius: 30px;
+        transition: 0.3s ease-in-out;
+    }
+    .btn-gradient:hover {
+        background: linear-gradient(45deg, #f06595, #ff6b6b);
+        transform: scale(1.05);
+    }
+    .card:hover {
+        transform: translateY(-10px);
+    }
+</style>
+
+{% endblock %}
